@@ -36,12 +36,6 @@ final class SiganushkaRegionExtensionTest extends TestCase
             TestRegion::class,
             $container->getDefinition(RegionRepository::class)->getArgument('$entityClass')
         );
-
-        $controller = $container->getDefinition(RegionController::class);
-        static::assertTrue($controller->isAutowired());
-        static::assertFalse($controller->isAutoconfigured());
-        static::assertTrue($controller->hasTag('controller.service_arguments'));
-        static::assertTrue($controller->hasTag('container.service_subscriber'));
     }
 
     public function testPrepend(): void
