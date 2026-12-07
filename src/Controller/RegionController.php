@@ -4,35 +4,32 @@ declare(strict_types=1);
 
 namespace Siganushka\RegionBundle\Controller;
 
+use Doctrine\ORM\QueryBuilder;
+use Siganushka\GenericBundle\Controller\Crud\GetCollectionTrait;
+use Siganushka\GenericBundle\Controller\Crud\GetItemTrait;
 use Siganushka\RegionBundle\Dto\RegionQueryDto;
 use Siganushka\RegionBundle\Repository\RegionRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpKernel\Attribute\MapQueryString;
+use Symfony\Component\Routing\Attribute\Route;
 
+#[Route('/regions', requirements: ['id' => '\d{2,9}'])]
 class RegionController extends AbstractController
 {
-    public function __construct(protected readonly RegionRepository $regionRepository)
+    use GetCollectionTrait;
+    use GetItemTrait;
+
+    public function __construct(private readonly RegionRepository $repository)
     {
+        $this->configureCrud(
+            entityName: $repository->getClassName(),
+            entityIdentifier: 'code',
+            queryDtoClass: RegionQueryDto::class,
+            paginationUsed: false,
+        );
     }
 
-    public function getCollection(#[MapQueryString] RegionQueryDto $dto): Response
+    protected function createEntityQueryBuilder(RegionQueryDto $dto): QueryBuilder
     {
-        $qb = $this->regionRepository->createQueryBuilderFromDto('r', $dto);
-        $result = $qb->getQuery()->getResult();
-
-        return $this->json($result, context: [
-            'groups' => ['region.collection'],
-        ]);
-    }
-
-    public function getItem(string $code): Response
-    {
-        $entity = $this->regionRepository->find($code)
-            ?? throw $this->createNotFoundException();
-
-        return $this->json($entity, context: [
-            'groups' => ['region.item'],
-        ]);
+        return $this->repository->createQueryBuilderFromDto('r', $dto);
     }
 }

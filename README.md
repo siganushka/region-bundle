@@ -46,6 +46,8 @@ siganushka_region:
     prefix: /api
 ```
 
+> 路由为按需启用：控制器默认不参与 Symfony 路由自动发现，仅在你导入上述配置后才会生效。
+>
 > 导入后可通过 `php bin/console debug:route` 查看已导入路由。
 
 ### 示例

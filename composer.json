@@ -21,6 +21,7 @@
         "symfony/http-client": "^7.4|^8.0"
     },
     "require-dev": {
+        "knplabs/knp-components": "^5.0",
         "symfony/serializer": "^7.4|^8.0",
         "symfony/yaml": "^7.4|^8.0"
     },

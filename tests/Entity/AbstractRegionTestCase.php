@@ -9,6 +9,7 @@ use Doctrine\ORM\QueryBuilder;
 use PHPUnit\Framework\TestCase;
 use Siganushka\RegionBundle\Dto\RegionQueryDto;
 use Siganushka\RegionBundle\Repository\RegionRepository;
+use Siganushka\RegionBundle\Tests\Fixtures\Region;
 use Siganushka\RegionBundle\Tests\Fixtures\TestRegion;
 
 abstract class AbstractRegionTestCase extends TestCase
@@ -30,6 +31,10 @@ abstract class AbstractRegionTestCase extends TestCase
         $province->addChild($city);
 
         $regionRepository = $this->createMock(RegionRepository::class);
+
+        $regionRepository->method('getClassName')
+            ->willReturn(Region::class)
+        ;
 
         $regionRepository->method('createQueryBuilderFromDto')
             ->willReturnCallback(function ($_, RegionQueryDto $dto): QueryBuilder {
@@ -68,6 +73,15 @@ abstract class AbstractRegionTestCase extends TestCase
                 '100000' === $code => $province,
                 '110000' === $code => $city,
                 '111000' === $code => $district,
+                default => null,
+            })
+        ;
+
+        $regionRepository->method('findOneBy')
+            ->willReturnCallback(static fn (array $criteria): ?TestRegion => match ($criteria['code'] ?? null) {
+                '100000' => $province,
+                '110000' => $city,
+                '111000' => $district,
                 default => null,
             })
         ;
