@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Siganushka\RegionBundle\Tests\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Mapping\ClassMetadata;
 use Knp\Component\Pager\PaginatorInterface;
 use Siganushka\RegionBundle\Controller\RegionController;
 use Siganushka\RegionBundle\Tests\Entity\AbstractRegionTestCase;
@@ -31,7 +32,11 @@ class RegionControllerTest extends AbstractRegionTestCase
         $this->serializer = new Serializer([new ObjectNormalizer($factory)], [new JsonEncoder()]);
         $this->controller = new RegionController($this->regionRepository);
 
+        $metadata = $this->createMock(ClassMetadata::class);
+        $metadata->method('getSingleIdentifierFieldName')->willReturn('code');
+
         $entityManager = $this->createMock(EntityManagerInterface::class);
+        $entityManager->method('getClassMetadata')->willReturn($metadata);
         $entityManager->method('getRepository')->willReturn($this->regionRepository);
         $this->controller->entityManager = $entityManager;
     }
