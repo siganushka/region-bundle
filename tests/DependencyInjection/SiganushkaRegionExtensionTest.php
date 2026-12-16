@@ -8,7 +8,6 @@ use PHPUnit\Framework\TestCase;
 use Siganushka\RegionBundle\Command\RegionUpdateCommand;
 use Siganushka\RegionBundle\Controller\RegionController;
 use Siganushka\RegionBundle\DependencyInjection\SiganushkaRegionExtension;
-use Siganushka\RegionBundle\Doctrine\ORM\Id\RegionCodeGenerator;
 use Siganushka\RegionBundle\Form\Extension\RegionTypeExtension;
 use Siganushka\RegionBundle\Form\Type\RegionType;
 use Siganushka\RegionBundle\Model\RegionInterface;
@@ -27,7 +26,6 @@ final class SiganushkaRegionExtensionTest extends TestCase
 
         static::assertTrue($container->hasDefinition(RegionUpdateCommand::class));
         static::assertTrue($container->hasDefinition(RegionController::class));
-        static::assertTrue($container->hasDefinition(RegionCodeGenerator::class));
         static::assertTrue($container->hasDefinition(RegionTypeExtension::class));
         static::assertTrue($container->hasDefinition(RegionType::class));
         static::assertTrue($container->hasDefinition(RegionRepository::class));

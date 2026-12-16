@@ -6,7 +6,6 @@ namespace Siganushka\RegionBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 use Siganushka\GenericBundle\Entity\AbstractNestable;
-use Siganushka\RegionBundle\Doctrine\ORM\Id\RegionCodeGenerator;
 use Siganushka\RegionBundle\Model\RegionInterface;
 use Siganushka\RegionBundle\Repository\RegionRepository;
 
@@ -15,8 +14,6 @@ abstract class AbstractRegion extends AbstractNestable implements RegionInterfac
 {
     #[ORM\Id]
     #[ORM\Column(length: 9)]
-    #[ORM\GeneratedValue(strategy: 'CUSTOM')]
-    #[ORM\CustomIdGenerator(class: RegionCodeGenerator::class)]
     protected string $code;
 
     #[ORM\Column]
