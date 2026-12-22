@@ -14,6 +14,7 @@
 - 查询构造改用 `generic-bundle` 的 `QueryFilter`
 - 兼容 `doctrine/collections` <= 3.1
 - 依赖 `siganushka/generic-bundle: ^1.3`
+- 移除 `siganushka/doctrine-contracts` 依赖，改为直接依赖 `doctrine/orm: ^3.0`
 
 ### 移除
 

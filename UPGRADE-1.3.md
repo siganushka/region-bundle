@@ -41,3 +41,4 @@
 ## 依赖
 
 - `siganushka/generic-bundle` 升级到 `^1.3`（`Nestable` 已更名为 `AbstractNestable`）
+- 不再依赖 `siganushka/doctrine-contracts`，改为直接依赖 `doctrine/orm: ^3.0`；如需 `DeletableInterface`、`TimestampableTrait` 等契约，请自行 `composer require siganushka/doctrine-contracts`
