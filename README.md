@@ -20,6 +20,34 @@
 $ composer require siganushka/region-bundle
 ```
 
+### 配置
+
+```yaml
+# ./config/packages/siganushka_region.yaml
+
+siganushka_region:
+    region_class: App\Entity\Region
+```
+
+### 实体
+
+组件只提供映射超类，需要在项目中继承：
+
+```php
+// ./src/Entity/Region.php
+
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+use Siganushka\RegionBundle\Entity\AbstractRegion;
+use Siganushka\RegionBundle\Repository\RegionRepository;
+
+#[ORM\Entity(repositoryClass: RegionRepository::class)]
+class Region extends AbstractRegion
+{
+}
+```
+
 ### 使用
 
 更新数据库映射信息：
@@ -55,7 +83,7 @@ siganushka_region:
 ```php
 // src/Entity/UserAddress.php
 
-use Siganushka\RegionBundle\Entity\Region;
+use App\Entity\Region;
 
 class UserAddress
 {
@@ -79,7 +107,7 @@ class UserAddress
 }
 ```
 
-> 注意 `Region` 主键为 `code`，同时为保证独立和可复用性，关联时必需为单向关系，不要指定 `inversedBy` 参数。
+> 注意 `Region` 主键为 `code`，同时为保证独立和可复用性，关联时必须为单向关系，不要指定 `inversedBy` 参数。
 
 表单类型：
 
