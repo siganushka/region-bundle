@@ -19,7 +19,9 @@ class RegionController extends AbstractController
     public function getCollection(#[MapQueryString] RegionQueryDto $dto): Response
     {
         $qb = $this->regionRepository->createQueryBuilderFromDto('r', $dto);
-        $result = $qb->getQuery()->getResult();
+        $query = $this->regionRepository->prepareQuery($qb->getQuery());
+
+        $result = $query->getResult();
 
         return $this->json($result, context: [
             'groups' => ['region.collection'],

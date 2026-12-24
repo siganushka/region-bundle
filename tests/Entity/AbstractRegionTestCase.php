@@ -54,6 +54,10 @@ abstract class AbstractRegionTestCase extends TestCase
             })
         ;
 
+        $regionRepository->method('prepareQuery')
+            ->willReturnCallback(static fn (Query $query): Query => $query)
+        ;
+
         $regionRepository->method('findByParent')
             ->willReturnCallback(static fn (mixed $parent): array => match (true) {
                 null === $parent => [$province],
