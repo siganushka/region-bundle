@@ -31,7 +31,7 @@ abstract class AbstractRegionTestCase extends TestCase
 
         $regionRepository = $this->createMock(RegionRepository::class);
 
-        $regionRepository->method('createQueryBuilderFromDto')
+        $regionRepository->method('createQueryBuilderWithQueryDto')
             ->willReturnCallback(function ($_, RegionQueryDto $dto): QueryBuilder {
                 $query = $this->createMock(Query::class);
 
@@ -45,7 +45,6 @@ abstract class AbstractRegionTestCase extends TestCase
                 ;
 
                 $queryBuilder = $this->createMock(QueryBuilder::class);
-
                 $queryBuilder->method('getQuery')
                     ->willReturn($query)
                 ;
